@@ -1,0 +1,5 @@
+extends: ../default.yaml
+world:
+  tomatoes:
+    - {id: green_01, position: [5.0, 2.05], approach: [5.0, 2.85], ripeness: unripe}
+    - {id: green_02, position: [6.2, 2.05], approach: [6.2, 2.85], ripeness: unripe}

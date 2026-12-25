@@ -1,0 +1,4 @@
+extends: ../default.yaml
+failure_injection:
+  # 设为 1 演示“首次滑脱、重试成功”；设为 5 演示重试耗尽。
+  grasp_failures: 1

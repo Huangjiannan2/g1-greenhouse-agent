@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+build/
+dist/
+runs/
+*_console.json
+*_console.txt
+setup_console.txt
+*.log

@@ -1,0 +1,35 @@
+backend: lightweight
+seed: 7
+simulation: {dt: 0.1, max_steps: 1600, scan_range: 3.5, dock_tolerance: 0.28}
+robot: {position: [1.0, 3.0], heading: 0.0, radius: 0.18, speed: 1.0, reach: 1.15}
+grid: {resolution: 0.25, smooth_path: true}
+world:
+  bounds: [0.0, 0.0, 10.0, 6.0]
+  charger: [1.0, 3.0]
+  row_entry: [3.0, 3.0]
+  tomatoes:
+    - {id: tomato_ripe_01, position: [5.0, 2.05], approach: [5.0, 2.85], ripeness: ripe, radius: 0.09}
+    - {id: tomato_unripe_01, position: [6.2, 2.05], approach: [6.2, 2.85], ripeness: unripe, radius: 0.09}
+    - {id: tomato_ripe_02, position: [7.1, 2.05], approach: [7.1, 2.85], ripeness: ripe, radius: 0.09}
+  baskets:
+    - {id: basket_01, position: [9.0, 3.0], approach: [8.2, 3.0], half_extents: [0.35, 0.35], capacity: 1, initial_contents: []}
+  obstacles:
+    - {id: crop_bed_north, position: [5.1, 4.8], half_extents: [3.0, 0.5], blocks_motion: true, occludes: false}
+    - {id: crop_bed_south, position: [5.1, 1.5], half_extents: [3.0, 0.5], blocks_motion: true, occludes: false}
+  dynamic_obstacles: []
+failure_injection: {grasp_failures: 0, place_failures: 0, placement_offset: [0.0, 0.0]}
+mission: {target_selection: nearest_ripe, max_skill_attempts: 3, navigation_tolerance: 0.20, blocked_replan_limit: 12}
+planner:
+  type: rule
+  allow_fallback: true
+  llm: {endpoint: "", model: "", api_key_env: G1_LLM_API_KEY, timeout_seconds: 20, temperature: 0.0}
+policy: {type: scripted, checkpoint: "", action_horizon: 8}
+vlm: {enabled: false, endpoint: "", note: "只能排序可见候选，不得改写成熟度、遮挡和几何验证结论"}
+recording: {enabled: false, fps: 10, frame_every: 3, width: 1280, height: 480}
+evaluation:
+  runs: 12
+  base_seed: 1000
+  modes: [rule, react]
+  dynamic_obstacle_probability: 0.55
+  grasp_failure_probability: 0.30
+  occupied_basket_probability: 0.10

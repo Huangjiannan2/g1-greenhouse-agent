@@ -1,0 +1,11 @@
+extends: default.yaml
+planner:
+  type: openai_compatible
+  allow_fallback: true
+  llm:
+    # OpenAI 兼容 /chat/completions 完整 URL；默认留空以测试离线回退。
+    endpoint: ""
+    model: ""
+    api_key_env: G1_LLM_API_KEY
+    timeout_seconds: 20
+    temperature: 0.0

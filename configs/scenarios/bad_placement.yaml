@@ -1,0 +1,4 @@
+extends: ../default.yaml
+failure_injection:
+  # 释放位置偏出筐边界，动作返回 RELEASED 也不能通过独立几何验证。
+  placement_offset: [0.9, 0.0]

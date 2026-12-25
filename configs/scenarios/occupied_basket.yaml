@@ -1,0 +1,4 @@
+extends: ../default.yaml
+world:
+  baskets:
+    - {id: basket_01, position: [9.0, 3.0], approach: [8.2, 3.0], half_extents: [0.35, 0.35], capacity: 1, initial_contents: [preexisting_tomato]}

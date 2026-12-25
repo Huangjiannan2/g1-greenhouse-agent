@@ -1,0 +1,5 @@
+extends: ../default.yaml
+failure_injection:
+  grasp_failures: 5
+mission:
+  max_skill_attempts: 3

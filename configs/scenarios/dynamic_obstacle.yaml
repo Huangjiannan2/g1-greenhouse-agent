@@ -1,0 +1,11 @@
+extends: ../default.yaml
+world:
+  dynamic_obstacles:
+    - id: crossing_worker
+      position: [3.6, 3.8]
+      half_extents: [0.28, 0.28]
+      velocity: [0.0, -0.35]
+      occludes: true
+mission:
+  blocked_replan_limit: 12
+  dynamic_wait_limit: 40

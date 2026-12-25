@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "g1-greenhouse-agent"
+version = "0.1.0"
+description = "Deterministic Unitree G1 greenhouse picking mission with lightweight and Isaac Sim backends"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+video = ["numpy>=1.26", "Pillow>=10.0", "imageio>=2.34", "imageio-ffmpeg>=0.5"]
+
+[project.scripts]
+g1-greenhouse = "g1_greenhouse_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["video: requires optional video dependencies", "isaac: requires Isaac Sim 4.5 (not run by default)"]

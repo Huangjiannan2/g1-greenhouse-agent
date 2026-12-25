@@ -1,0 +1,12 @@
+extends: default.yaml
+backend: isaac_sim
+recording:
+  enabled: false
+isaac:
+  # 必填：用户自己的 Unitree G1 USD；不要用占位资产运行正式实验。
+  g1_usd_path: ""
+  g1_prim_path: /World/G1
+  headless: false
+  render: true
+  create_cameras: true
+  control_mode: kinematic_reference
